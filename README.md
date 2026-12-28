@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+# CampusConnect
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform mobile app that helps students connect on campus — discover events, join study groups, find places on a map, and keep a student profile, all backed by Firebase.
 
-## Get started
+Built with **React Native, Expo, and TypeScript** for iOS and Android from a single codebase.
 
-1. Install dependencies
+## Features
+
+- **Authentication** — sign up and log in with Firebase Authentication, with auth state managed through React Context (`context/AuthContext.tsx`)
+- **Student profiles** — Firestore-backed profiles stored in the `students` collection
+- **Events** — browse campus events and activities, with comments on activities (`activities` collection and subcollections)
+- **Study groups** — discover and join groups from the Groups tab
+- **Campus map** — location-aware map view using `expo-location` and `react-native-maps`
+- **Tab navigation** — Home, Events, Groups, Map, and Profile tabs built with Expo Router file-based routing
+
+## Tech Stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | React Native 0.81, Expo SDK 54, React 19 |
+| Language | TypeScript |
+| Routing | Expo Router (file-based) |
+| Backend | Firebase Authentication, Cloud Firestore |
+| Maps & location | react-native-maps, expo-location |
+| State | React Context API |
+| Tooling | ESLint (eslint-config-expo) |
+
+## Project Structure
+
+```
+app/
+  (auth)/        Login and sign-up screens
+  (tabs)/        Home, Events, Groups, Map, Profile
+components/      Reusable UI (ActivityCard, NewsFeed)
+context/         AuthContext for session state
+services/        Firebase config and data services
+                 (auth, students, events, activities)
+types/           Shared TypeScript types
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- Expo Go app on your phone, or an iOS/Android emulator
+- A Firebase project with Authentication (Email/Password) and Cloud Firestore enabled
+
+### Setup
+
+1. Clone the repository and install dependencies:
 
    ```bash
+   git clone https://github.com/Princewillie0000/CampusConnect.git
+   cd CampusConnect
    npm install
    ```
 
-2. Start the app
+2. Add your Firebase configuration in `services/firebaseConfig.ts`.
+
+3. Start the development server:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Scan the QR code with Expo Go, or press `i` / `a` for the iOS simulator / Android emulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Author
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+**Princewill Ndubuisi Ugochukwu** — Software Engineer (Mobile & Full-Stack), Toronto, Canada
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- GitHub: [@Princewillie0000](https://github.com/Princewillie0000)
+- LinkedIn: [prince-ndubuisi-8014773a2](https://www.linkedin.com/in/prince-ndubuisi-8014773a2/)
+- Portfolio: [my-portfolio-livid-two-67.vercel.app](https://my-portfolio-livid-two-67.vercel.app/)
